@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiveRig Privacy Policy — Masi works</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0a0f17; color: #e2e8f0; line-height: 1.6; }
+    h1, h2 { color: #2dd4bf; }
+    .card { background: #111927; border: 1px solid #233247; border-radius: 14px; padding: 20px; margin: 20px 0; }
+    a { color: #60a5fa; }
+    .muted { color: #94a3b8; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>LiveRig — Privacy Policy</h1>
+  <p class="muted">Publisher: Masi works · Package: <code>com.masiworks.liverig</code> · Effective date: December 20, 2026</p>
+
+  <div class="card">
+    <h2>English</h2>
+    <p><strong>LiveRig collects no personal data, sends no analytics, and uses no cloud servers.</strong></p>
+    <ul>
+      <li><strong>Direct local connection:</strong> LiveRig communicates exclusively between your Android device and your own Windows PC running LiveRig Companion over HTTPS (TLS pinned via SHA-256 certificate fingerprint) on your local network or private VPN (e.g., Tailscale).</li>
+      <li><strong>Permissions:</strong> Our app requests only <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>. Standard library dependencies merge <code>com.android.vending.BILLING</code> (Google Play Billing) and <code>WAKE_LOCK</code> / <code>RECEIVE_BOOT_COMPLETED</code> (AndroidX WorkManager for periodic widget updates). Neither <code>FOREGROUND_SERVICE</code> nor <code>CAMERA</code> is requested or present in the app manifest (QR scanning uses Google Play services Code Scanner).</li>
+      <li><strong>In-app purchases:</strong> Optional one-time unlock ("LiveRig Pro") is processed directly by Google Play Billing. Masi works never receives your payment details.</li>
+      <li><strong>Local storage:</strong> Pairing settings (IP addresses, token, certificate fingerprint) are stored only inside private app storage on your device with backups disabled.</li>
+      <li><strong>Contact:</strong> For questions, contact the support email listed on the Google Play Store page of LiveRig.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Italiano</h2>
+    <p><strong>LiveRig non raccoglie dati personali, non invia telemetria e non utilizza server cloud.</strong></p>
+    <ul>
+      <li><strong>Connessione locale diretta:</strong> LiveRig comunica esclusivamente tra il tuo dispositivo Android e il tuo PC Windows tramite HTTPS (certificato pinnato SHA-256) sulla rete locale o su VPN privata (es. Tailscale).</li>
+      <li><strong>Permessi:</strong> la nostra app richiede solo <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code>; le librerie standard aggiungono <code>com.android.vending.BILLING</code> (Google Play Billing) e <code>WAKE_LOCK</code> / <code>RECEIVE_BOOT_COMPLETED</code> (AndroidX WorkManager per il widget). Nel manifest finale non sono presenti né <code>FOREGROUND_SERVICE</code> né <code>CAMERA</code> (la scansione QR usa Google Play services Code Scanner).</li>
+      <li><strong>Acquisti in-app:</strong> lo sblocco opzionale una tantum ("LiveRig Pro") è gestito direttamente da Google Play Billing; Masi works non riceve alcun dato di pagamento.</li>
+      <li><strong>Archiviazione locale:</strong> i dati di associazione (IP, token, fingerprint del certificato) restano solo nella memoria privata dell'app, con backup cloud disabilitato.</li>
+      <li><strong>Contatti:</strong> per assistenza scrivi all'email di supporto indicata nella scheda Google Play di LiveRig.</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LiveRig — Real-Time PC Monitor, Fan Control &amp; AI Agents</title>
+  <meta name="description" content="100% local, zero-subscription PC monitoring, native fan curves, Task Manager, and AI agent dashboard for Android and Windows." />
+  <style>
+    :root {
+      --bg: #0a0f17;
+      --card: #111927;
+      --border: #233247;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #2dd4bf;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 80% 0%, #132235 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 42px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
+    nav a:hover { color: var(--cyan); }
+    .hero { padding: 28px 0 36px; }
+    h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; margin: 0 0 14px; }
+    h1 span { color: var(--cyan); }
+    .lead { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0 0 24px; }
+    .pills { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .pill { background: #132235; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 13px 22px; border-radius: 12px;
+      text-decoration: none; font-weight: 700; font-size: 0.98rem;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--cyan); color: #0a0f17; }
+    .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h2, .card h3 { margin-top: 0; color: var(--cyan); }
+    .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; position: relative; }
+    .step::before {
+      counter-increment: s; content: counter(s);
+      display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center;
+      border-radius: 50%; background: var(--cyan); color: #0a0f17; font-weight: 800; margin-bottom: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    th { color: var(--muted); font-weight: 600; }
+    .yes { color: var(--green); font-weight: 700; }
+    .no { color: var(--muted); }
+    .divider { margin: 48px 0 32px; border: 0; border-top: 1px solid var(--border); }
+    footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> LiveRig <span style="color:var(--muted);font-weight:500;">by Masi works</span></div>
+      <nav>
+        <a href="#setup">Setup</a>
+        <a href="#pricing">Free vs Pro</a>
+        <a href="#italiano">Italiano</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Your Windows PC, <span>live in your pocket</span>.</h1>
+      <p class="lead">
+        Monitor CPU/GPU/RAM in real time, control fans with your own curves, close heavy apps,
+        and follow AI agents like Claude Code &amp; Antigravity — 100% locally over pinned HTTPS.
+        No cloud account, no subscription.
+      </p>
+      <div class="pills">
+        <span class="pill">⚡ 1s Live Telemetry</span>
+        <span class="pill">🌀 Built-in Fan Engine</span>
+        <span class="pill">🔒 Pinned HTTPS · Zero Cloud</span>
+        <span class="pill">🌐 LAN + Tailscale</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Xtreme0303/liverig/releases/latest/download/LiveRigCompanionSetup-1.2.0.exe">
+          Download Windows Companion v1.2.0
+        </a>
+        <!-- TODO: Replace href with your Google Play Store listing URL once published -->
+        <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.masiworks.liverig">
+          Get LiveRig on Google Play
+        </a>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>Quick Setup (3 steps)</h2>
+      <div class="steps">
+        <div class="step">
+          <h3>Install Companion</h3>
+          <p>Run <code>LiveRigCompanionSetup-1.2.0.exe</code> on Windows 10/11 (self-contained, no Python required). A tray window opens with your private QR code.</p>
+        </div>
+        <div class="step">
+          <h3>Scan QR Code</h3>
+          <p>Open LiveRig on Android and tap <strong>Scan QR Code</strong>. Addresses, 256-bit token and TLS SHA-256 certificate fingerprint are configured in one second.</p>
+        </div>
+        <div class="step">
+          <h3>Use Anywhere</h3>
+          <p>Works instantly on home Wi-Fi. Want remote access outside home? Install free <strong>Tailscale</strong> on PC and phone — LiveRig switches automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="card" style="margin-top:24px;">
+      <h2>Free vs Pro (One-Time Unlock — €4.99)</h2>
+      <table>
+        <thead>
+          <tr><th>Feature</th><th>Free</th><th>Pro (€4.99 once)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1s live CPU, GPU, RAM, VRAM, paging, disks &amp; temps</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Home screen widget (WorkManager)</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>QR pairing with pinned TLS + LAN/Tailscale auto-switch</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>LiveRig Fan Engine (named profiles, visual curve editor, hysteresis, failsafe, 1-click FanControl import)</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Task Manager app &amp; process killer</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>AI agents live progress (Claude Code &amp; Antigravity) + log viewer</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Live desktop screenshot viewer</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Bidirectional clipboard &amp; encrypted file transfer</td><td class="no">—</td><td class="yes">✓</td></tr>
+          <tr><td>Audio switcher, PC power commands, WoL &amp; idle automation</td><td class="no">—</td><td class="yes">✓</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="divider" />
+
+    <section id="italiano">
+      <h2>Italiano</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Come funziona</h3>
+          <p>Installa <strong>LiveRig Companion v1.2.0</strong> sul tuo PC Windows (nessun Python richiesto), scansiona il QR code dall'app Android e controlla temperature, ventole e task in tempo reale su Wi-Fi di casa o fuori casa con Tailscale.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy &amp; Sicurezza</h3>
+          <p>Nessun account, nessun server cloud e nessun abbonamento. Tutto passa direttamente tra telefono e PC su HTTPS cifrato con certificato ECDSA P-256 pinnato via SHA-256. Nessun permesso <code>CAMERA</code> né <code>FOREGROUND_SERVICE</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Masi works · <code>com.masiworks.liverig</code></span>
+      <span><a href="privacy.html">Privacy Policy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
