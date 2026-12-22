@@ -8,37 +8,94 @@
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0a0f17; color: #e2e8f0; line-height: 1.6; }
     h1, h2 { color: #2dd4bf; }
+    h3 { color: #e2e8f0; margin-bottom: 4px; }
     .card { background: #111927; border: 1px solid #233247; border-radius: 14px; padding: 20px; margin: 20px 0; }
     a { color: #60a5fa; }
     .muted { color: #94a3b8; font-size: 0.9em; }
+    code { color: #a78bfa; }
   </style>
 </head>
 <body>
   <h1>LiveRig — Privacy Policy</h1>
-  <p class="muted">Publisher: Masi works · Package: <code>com.masiworks.liverig</code> · Effective date: December 20, 2026</p>
+  <p class="muted">Publisher: Masi works · Android app <code>com.masiworks.liverig</code> and LiveRig Companion for Windows · Effective date: December 22, 2026 · Contact: <a href="mailto:masiworks.support@gmail.com">masiworks.support@gmail.com</a></p>
+  <p class="muted"><a href="#italiano">Versione italiana più sotto</a></p>
 
   <div class="card">
     <h2>English</h2>
-    <p><strong>LiveRig collects no personal data, sends no analytics, and uses no cloud servers.</strong></p>
+    <p><strong>Masi works does not run any server for LiveRig and does not receive any of your data.</strong> There are no accounts, no advertising and no analytics in our code. Your phone talks directly to your own Windows PCs.</p>
+
+    <h3>1. How LiveRig works</h3>
+    <p>The Android app connects only to the PCs you pair with a QR code, over HTTPS on your local network or your private VPN (for example Tailscale). Every connection is checked against the SHA-256 fingerprint of the certificate created by your own PC. Wake-on-LAN packets are sent on your local network, either from the phone or, if you use "wake through another PC", from another of your paired PCs.</p>
+
+    <h3>2. Data shown on your phone (sent only from your PC to your phone)</h3>
     <ul>
-      <li><strong>Direct local connection:</strong> LiveRig communicates exclusively between your Android device and your own Windows PC running LiveRig Companion over HTTPS (TLS pinned via SHA-256 certificate fingerprint) on your local network or private VPN (e.g., Tailscale).</li>
-      <li><strong>Permissions:</strong> Our app requests only <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code>. Standard library dependencies merge <code>com.android.vending.BILLING</code> (Google Play Billing) and <code>WAKE_LOCK</code> / <code>RECEIVE_BOOT_COMPLETED</code> (AndroidX WorkManager for periodic widget updates). Neither <code>FOREGROUND_SERVICE</code> nor <code>CAMERA</code> is requested or present in the app manifest (QR scanning uses Google Play services Code Scanner).</li>
-      <li><strong>In-app purchases:</strong> Optional one-time unlock ("LiveRig Pro") is processed directly by Google Play Billing. Masi works never receives your payment details.</li>
-      <li><strong>Local storage:</strong> Pairing settings (IP addresses, token, certificate fingerprint) are stored only inside private app storage on your device with backups disabled.</li>
-      <li><strong>Contact:</strong> For questions, contact the support email listed on the Google Play Store page of LiveRig.</li>
+      <li>Hardware telemetry: temperatures, load, memory, disks, fans, power use, and the PC name, network addresses and MAC address.</li>
+      <li>Running programs and window titles (Task Manager).</li>
+      <li>On request only: a live screenshot of your monitors (not stored by LiveRig), the PC clipboard text when you tap "Copy from PC", files you choose to send (max 50 MB), and log files from folders you allowed.</li>
+      <li>AI agent sessions found on the PC (Claude Code, Antigravity): session name, status, plan and up to 500 characters of the last message.</li>
+      <li>"Claude Code from your phone" (off by default, enabled only on the PC): the full command or question waiting for your answer. Your answer goes back to Claude Code on your PC; Claude Code may then send it to Anthropic under your own Anthropic account and terms. LiveRig itself never contacts Anthropic.</li>
     </ul>
+
+    <h3>3. Data stored on your phone</h3>
+    <p>For each paired PC: its name, local and Tailscale addresses, port, MAC address, access token and certificate fingerprint; your alert preferences and your Pro status. Files you download from the PC are saved in the app's private folder. App backups are disabled. Removing a PC deletes its data; uninstalling the app deletes everything.</p>
+
+    <h3>4. Data stored on your PC (LiveRig Companion)</h3>
+    <p>In <code>%LOCALAPPDATA%\MasiWorks\LiveRig</code>: temperature and load history (one sample per minute, kept 8 days), game session reports (last 200), recent alerts (last 100), a log file (max about 4 MB), settings, fan profiles and the TLS certificate. Files received from the phone are saved in <code>Desktop\LiveRig_Files</code>. Uninstalling the Companion does not delete these folders: delete them by hand to remove the data. While the phone is connected, the Companion keeps the last 10 clipboard texts in memory only.</p>
+
+    <h3>5. Third-party services</h3>
+    <ul>
+      <li><strong>Google Play Billing</strong> processes the optional one-time "LiveRig Pro" purchase. Masi works never receives your payment details. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</li>
+      <li><strong>Google Code Scanner (ML Kit)</strong> reads the pairing QR code without giving LiveRig camera access. Google may collect diagnostic and usage data from it (for example device model, app version, installation identifiers, performance and errors). See <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</li>
+      <li><strong>GitHub</strong>: the Companion checks <code>api.github.com</code> for updates shortly after start and then once a day, and downloads installers (Companion updates, the PawnIO driver) from <code>github.com</code> only when you ask, or when you enable automatic installation. GitHub receives your IP address; no other data is sent. Downloads are signature-checked before they run. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
+    </ul>
+
+    <h3>6. Android permissions</h3>
+    <p><code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> to reach your PCs; <code>POST_NOTIFICATIONS</code> (optional) for alerts. Alerts are local: the app checks your PCs about every 3 minutes, with no push service. Libraries add <code>WAKE_LOCK</code> and <code>RECEIVE_BOOT_COMPLETED</code> (WorkManager, for the widget and alerts) and <code>com.android.vending.BILLING</code>. LiveRig has no <code>CAMERA</code> or <code>FOREGROUND_SERVICE</code> permission.</p>
+
+    <h3>7. Children</h3>
+    <p>LiveRig is a PC utility and is not directed at children under 13.</p>
+
+    <h3>8. Changes and contact</h3>
+    <p>We will post any change on this page with a new effective date. Questions or requests: <a href="mailto:masiworks.support@gmail.com">masiworks.support@gmail.com</a>.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="italiano">
     <h2>Italiano</h2>
-    <p><strong>LiveRig non raccoglie dati personali, non invia telemetria e non utilizza server cloud.</strong></p>
+    <p><strong>Masi works non gestisce server per LiveRig e non riceve nessun tuo dato.</strong> Non ci sono account, pubblicità né analytics nel nostro codice. Il telefono comunica direttamente con i tuoi PC Windows.</p>
+
+    <h3>1. Come funziona LiveRig</h3>
+    <p>L'app Android si collega solo ai PC che associ con il QR code, in HTTPS sulla rete locale o sulla tua VPN privata (per esempio Tailscale). Ogni connessione è verificata con l'impronta SHA-256 del certificato creato dal tuo PC. I pacchetti Wake-on-LAN viaggiano sulla rete locale, dal telefono oppure, se usi "accendi tramite un altro PC", da un altro PC associato.</p>
+
+    <h3>2. Dati mostrati sul telefono (inviati solo dal tuo PC al tuo telefono)</h3>
     <ul>
-      <li><strong>Connessione locale diretta:</strong> LiveRig comunica esclusivamente tra il tuo dispositivo Android e il tuo PC Windows tramite HTTPS (certificato pinnato SHA-256) sulla rete locale o su VPN privata (es. Tailscale).</li>
-      <li><strong>Permessi:</strong> la nostra app richiede solo <code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code>; le librerie standard aggiungono <code>com.android.vending.BILLING</code> (Google Play Billing) e <code>WAKE_LOCK</code> / <code>RECEIVE_BOOT_COMPLETED</code> (AndroidX WorkManager per il widget). Nel manifest finale non sono presenti né <code>FOREGROUND_SERVICE</code> né <code>CAMERA</code> (la scansione QR usa Google Play services Code Scanner).</li>
-      <li><strong>Acquisti in-app:</strong> lo sblocco opzionale una tantum ("LiveRig Pro") è gestito direttamente da Google Play Billing; Masi works non riceve alcun dato di pagamento.</li>
-      <li><strong>Archiviazione locale:</strong> i dati di associazione (IP, token, fingerprint del certificato) restano solo nella memoria privata dell'app, con backup cloud disabilitato.</li>
-      <li><strong>Contatti:</strong> per assistenza scrivi all'email di supporto indicata nella scheda Google Play di LiveRig.</li>
+      <li>Dati hardware: temperature, carico, memoria, dischi, ventole, consumi, nome del PC, indirizzi di rete e indirizzo MAC.</li>
+      <li>Programmi in esecuzione e titoli delle finestre (Gestione attività).</li>
+      <li>Solo su richiesta: immagine dello schermo in tempo reale (LiveRig non la salva), il testo degli appunti del PC quando tocchi "Copia dal PC", i file che scegli di inviare (max 50 MB) e i log delle cartelle che hai autorizzato.</li>
+      <li>Sessioni degli agenti AI sul PC (Claude Code, Antigravity): nome, stato, piano e fino a 500 caratteri dell'ultimo messaggio.</li>
+      <li>"Claude Code dal telefono" (disattivato di default, si attiva solo dal PC): il comando o la domanda completa in attesa di risposta. La tua risposta torna a Claude Code sul PC, che può inviarla ad Anthropic con il tuo account e alle sue condizioni. LiveRig non contatta mai Anthropic.</li>
     </ul>
+
+    <h3>3. Dati salvati sul telefono</h3>
+    <p>Per ogni PC associato: nome, indirizzi locale e Tailscale, porta, indirizzo MAC, token di accesso e impronta del certificato; le preferenze degli avvisi e lo stato Pro. I file scaricati dal PC finiscono nella cartella privata dell'app. Il backup dell'app è disattivato. Rimuovendo un PC si cancellano i suoi dati; disinstallando l'app si cancella tutto.</p>
+
+    <h3>4. Dati salvati sul PC (LiveRig Companion)</h3>
+    <p>In <code>%LOCALAPPDATA%\MasiWorks\LiveRig</code>: storico di temperature e carico (un campione al minuto, conservato 8 giorni), report delle sessioni di gioco (ultimi 200), avvisi recenti (ultimi 100), un file di log (circa 4 MB al massimo), impostazioni, profili ventole e certificato TLS. I file ricevuti dal telefono vanno in <code>Desktop\LiveRig_Files</code>. La disinstallazione del Companion non elimina queste cartelle: cancellale a mano per rimuovere i dati. Mentre il telefono è collegato, il Companion tiene solo in memoria gli ultimi 10 testi degli appunti.</p>
+
+    <h3>5. Servizi di terze parti</h3>
+    <ul>
+      <li><strong>Google Play Billing</strong> gestisce l'acquisto facoltativo una tantum "LiveRig Pro". Masi works non riceve mai i tuoi dati di pagamento. Vedi l'<a href="https://policies.google.com/privacy?hl=it">Informativa privacy di Google</a>.</li>
+      <li><strong>Google Code Scanner (ML Kit)</strong> legge il QR di associazione senza dare a LiveRig l'accesso alla fotocamera. Google può raccogliere dati diagnostici e di utilizzo (per esempio modello del telefono, versione dell'app, identificativi di installazione, prestazioni ed errori). Vedi <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a>.</li>
+      <li><strong>GitHub</strong>: il Companion controlla gli aggiornamenti su <code>api.github.com</code> poco dopo l'avvio e poi una volta al giorno, e scarica installer (aggiornamenti del Companion, driver PawnIO) da <code>github.com</code> solo quando lo chiedi tu o se attivi l'installazione automatica. GitHub riceve il tuo indirizzo IP; nessun altro dato viene inviato. I download vengono verificati tramite firma prima dell'esecuzione. Vedi il <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li>
+    </ul>
+
+    <h3>6. Permessi Android</h3>
+    <p><code>INTERNET</code> e <code>ACCESS_NETWORK_STATE</code> per raggiungere i tuoi PC; <code>POST_NOTIFICATIONS</code> (facoltativo) per gli avvisi. Gli avvisi sono locali: l'app controlla i PC circa ogni 3 minuti, senza servizi push. Le librerie aggiungono <code>WAKE_LOCK</code> e <code>RECEIVE_BOOT_COMPLETED</code> (WorkManager, per widget e avvisi) e <code>com.android.vending.BILLING</code>. LiveRig non ha i permessi <code>CAMERA</code> né <code>FOREGROUND_SERVICE</code>.</p>
+
+    <h3>7. Minori</h3>
+    <p>LiveRig è un'utilità per PC e non è rivolta a minori di 13 anni.</p>
+
+    <h3>8. Modifiche e contatti</h3>
+    <p>Eventuali modifiche saranno pubblicate su questa pagina con una nuova data. Per domande o richieste: <a href="mailto:masiworks.support@gmail.com">masiworks.support@gmail.com</a>.</p>
   </div>
 </body>
 </html>
